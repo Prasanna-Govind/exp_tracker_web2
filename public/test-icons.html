@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Test - Expense Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .icon-test { margin: 20px 0; }
+        img { border: 1px solid #ccc; margin: 10px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Icon Test Page</h1>
+    <div class="icon-test">
+        <h2>192x192 Icon:</h2>
+        <img src="/icons/icon-192x192.png" alt="192x192 icon" width="192" height="192">
+        <p id="icon192-status">Loading...</p>
+    </div>
+    
+    <div class="icon-test">
+        <h2>512x512 Icon:</h2>
+        <img src="/icons/icon-512x512.png" alt="512x512 icon" width="256" height="256">
+        <p id="icon512-status">Loading...</p>
+    </div>
+    
+    <div class="icon-test">
+        <h2>Manifest Test:</h2>
+        <p id="manifest-status">Loading...</p>
+    </div>
+
+    <script>
+        // Test if icons load
+        const img192 = new Image();
+        img192.onload = () => document.getElementById('icon192-status').innerHTML = '<span class="success">✅ 192x192 icon loads correctly</span>';
+        img192.onerror = () => document.getElementById('icon192-status').innerHTML = '<span class="error">❌ 192x192 icon failed to load</span>';
+        img192.src = '/icons/icon-192x192.png';
+
+        const img512 = new Image();
+        img512.onload = () => document.getElementById('icon512-status').innerHTML = '<span class="success">✅ 512x512 icon loads correctly</span>';
+        img512.onerror = () => document.getElementById('icon512-status').innerHTML = '<span class="error">❌ 512x512 icon failed to load</span>';
+        img512.src = '/icons/icon-512x512.png';
+
+        // Test manifest
+        fetch('/manifest.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('manifest-status').innerHTML = '<span class="success">✅ Manifest loads correctly</span>';
+                console.log('Manifest:', data);
+            })
+            .catch(error => {
+                document.getElementById('manifest-status').innerHTML = '<span class="error">❌ Manifest failed to load</span>';
+                console.error('Manifest error:', error);
+            });
+    </script>
+</body>
+</html>
